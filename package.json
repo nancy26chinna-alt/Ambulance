@@ -1,0 +1,14 @@
+{
+  "name": "ambulance-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Ambulance - Intelligent Emergency Rescue & Patient Transfer System",
+  "scripts": {
+    "dev": "node smart-ambulance/dev.js",
+    "dev:server": "npm --prefix smart-ambulance/server run dev",
+    "dev:client": "npm --prefix smart-ambulance/client run dev",
+    "build": "npm --prefix smart-ambulance/client run build",
+    "seed": "npm --prefix smart-ambulance/server run seed",
+    "verify": "node smart-ambulance/server/utils/verifyWorkflow.js"
+  }
+}
