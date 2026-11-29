@@ -159,7 +159,6 @@ const DriverDashboard = () => {
     );
   };
 
-  // Helper for desktop/academic demo: move driver halfway toward current target
   const handleMoveTowardTarget = () => {
     if (!driver?.currentLocation || !activeMission) return;
     const currLat = driver.currentLocation.lat;
@@ -204,17 +203,17 @@ const DriverDashboard = () => {
     >
       <div className="space-y-6">
         {error && (
-          <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm flex justify-between">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex justify-between">
             <span>{error}</span>
-            <button type="button" onClick={() => setError('')} className="underline text-xs">
+            <button type="button" onClick={() => setError('')} className="underline text-xs font-semibold">
               Dismiss
             </button>
           </div>
         )}
         {notice && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-sm flex justify-between">
+          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex justify-between">
             <span>{notice}</span>
-            <button type="button" onClick={() => setNotice('')} className="underline text-xs">
+            <button type="button" onClick={() => setNotice('')} className="underline text-xs font-semibold">
               Dismiss
             </button>
           </div>
@@ -222,24 +221,24 @@ const DriverDashboard = () => {
 
         {/* Driver Profile & GPS Bar */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-2 bg-navy-900 border border-navy-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="md:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
-                <Ambulance className="w-7 h-7 text-sky-400" />
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center">
+                <Ambulance className="w-7 h-7 text-blue-600" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-white">{user?.name}</h2>
+                  <h2 className="text-lg font-bold text-slate-900">{user?.name}</h2>
                   {driver && <StatusBadge label={driver.availabilityStatus} />}
                 </div>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Vehicle:{' '}
-                  <span className="text-sky-300 font-semibold">
+                  <span className="text-blue-600 font-semibold">
                     {driver?.ambulanceId?.ambulanceNumber || 'Unassigned'}
                   </span>{' '}
                   • {driver?.ambulanceId?.vehicleType || 'No Vehicle'}
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   License: {driver?.licenseNumber || '—'} • Completed Trips:{' '}
                   {driver?.totalCompletedTrips ?? 0}
                 </p>
@@ -253,8 +252,8 @@ const DriverDashboard = () => {
                   onClick={toggleAvailability}
                   className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
                     driver.availabilityStatus === 'Available'
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
-                      : 'bg-slate-700/40 border-slate-600 text-slate-200 hover:bg-slate-700'
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                      : 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
                   {driver.availabilityStatus === 'Available'
@@ -264,12 +263,12 @@ const DriverDashboard = () => {
               )}
           </div>
 
-          <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm">
             <div>
-              <div className="text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+              <div className="text-xs font-semibold text-blue-600 flex items-center gap-1.5">
                 <Compass className="w-4 h-4" /> GPS Telemetry
               </div>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {driver?.currentLocation
                   ? `${driver.currentLocation.lat.toFixed(4)}, ${driver.currentLocation.lng.toFixed(
                       4
@@ -282,7 +281,7 @@ const DriverDashboard = () => {
                 type="button"
                 onClick={handleBrowserGps}
                 disabled={busyAction}
-                className="flex-1 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                className="flex-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
               >
                 <Navigation className="w-3.5 h-3.5" /> Update Device GPS
               </button>
@@ -292,7 +291,7 @@ const DriverDashboard = () => {
                   onClick={handleMoveTowardTarget}
                   disabled={busyAction}
                   title="Demonstration helper to step GPS along route"
-                  className="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-sky-500/40 text-sky-300 font-semibold text-xs transition"
+                  className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-semibold text-xs transition"
                 >
                   Step Route GPS
                 </button>
@@ -304,28 +303,28 @@ const DriverDashboard = () => {
         {/* Active Rescue Request & Map */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-red-400" />
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
+              <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 text-red-600" />
                 Active Rescue Assignment
               </h3>
 
               {loading ? (
-                <p className="text-sm text-slate-400">Checking rescue queue...</p>
+                <p className="text-sm text-slate-500">Checking rescue queue...</p>
               ) : !activeMission ? (
-                <div className="p-6 rounded-xl bg-navy-950 border border-navy-800 text-center space-y-2">
-                  <p className="text-sm font-semibold text-slate-200">
+                <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-2">
+                  <p className="text-sm font-semibold text-slate-700">
                     No active rescue requests right now
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Stay online — new nearby SOS emergencies will appear here automatically.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-navy-950 border border-red-500/30 space-y-2.5">
+                  <div className="p-4 rounded-xl bg-red-50/40 border border-red-200 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold text-white text-base">
+                      <span className="font-bold text-slate-900 text-base">
                         {activeMission.patientName}
                       </span>
                       <div className="flex gap-1.5">
@@ -334,17 +333,17 @@ const DriverDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="text-xs text-slate-300 space-y-1">
+                    <div className="text-xs text-slate-600 space-y-1">
                       <p className="flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-sky-400" />
+                        <Phone className="w-3.5 h-3.5 text-blue-600" />
                         {activeMission.contactNumber}
                       </p>
                       <p className="flex items-start gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-red-400 mt-0.5 shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-red-600 mt-0.5 shrink-0" />
                         <span>{activeMission.pickupLocation?.address}</span>
                       </p>
                       <p className="flex items-start gap-1.5">
-                        <HospitalIcon className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
+                        <HospitalIcon className="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0" />
                         <span>
                           Destination:{' '}
                           {activeMission.destinationHospital?.hospitalName ||
@@ -353,14 +352,14 @@ const DriverDashboard = () => {
                       </p>
                     </div>
 
-                    <div className="p-2.5 rounded-lg bg-navy-900 border border-navy-800 text-xs text-slate-200">
-                      <span className="font-semibold text-sky-300">
+                    <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
+                      <span className="font-semibold text-red-600">
                         {activeMission.patientCondition}:
                       </span>{' '}
                       {activeMission.emergencyDescription}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-sky-300 pt-1">
+                    <div className="flex items-center justify-between text-xs text-blue-700 font-semibold pt-1">
                       <span>
                         Distance:{' '}
                         {activeMission.estimatedDistanceKm !== null
@@ -384,7 +383,7 @@ const DriverDashboard = () => {
                           type="button"
                           disabled={busyAction}
                           onClick={() => handleAccept(activeMission._id)}
-                          className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition"
+                          className="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition shadow-sm"
                         >
                           <CheckCircle2 className="w-4 h-4" /> Accept Rescue
                         </button>
@@ -392,7 +391,7 @@ const DriverDashboard = () => {
                           type="button"
                           disabled={busyAction}
                           onClick={() => handleDecline(activeMission._id)}
-                          className="py-3 px-4 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-red-200 font-bold text-sm inline-flex items-center justify-center gap-2 transition"
+                          className="py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold text-sm inline-flex items-center justify-center gap-2 transition"
                         >
                           <XCircle className="w-4 h-4" /> Decline
                         </button>
@@ -402,7 +401,7 @@ const DriverDashboard = () => {
                   {/* Mission Status Progression Controls */}
                   {activeMission.driverAccepted && (
                     <div className="space-y-3">
-                      <p className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         Update Rescue Progress
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -419,8 +418,8 @@ const DriverDashboard = () => {
                                 }
                                 className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition ${
                                   active
-                                    ? 'bg-sky-500 text-navy-950 border-sky-400'
-                                    : 'bg-navy-950 hover:bg-navy-800 border-navy-700 text-slate-200'
+                                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                                    : 'bg-white hover:bg-blue-50 border-slate-200 text-slate-700'
                                 }`}
                               >
                                 {status}
@@ -430,15 +429,15 @@ const DriverDashboard = () => {
                         )}
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
-                        <label className="block text-xs font-semibold text-emerald-300">
+                      <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+                        <label className="block text-xs font-semibold text-blue-800">
                           Hospital Handover Confirmation Notes
                         </label>
                         <input
                           value={handoverNotes}
                           onChange={(e) => setHandoverNotes(e.target.value)}
                           placeholder="e.g., Patient transferred to ER Ward 2, vitals recorded."
-                          className="w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-xs text-white"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900"
                         />
                         <button
                           type="button"
@@ -446,7 +445,7 @@ const DriverDashboard = () => {
                           onClick={() =>
                             handleStatusUpdate(activeMission._id, 'Completed')
                           }
-                          className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                          className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           Confirm Hospital Handover (Complete Mission)
@@ -460,12 +459,12 @@ const DriverDashboard = () => {
           </div>
 
           {/* Navigation Map */}
-          <div className="lg:col-span-7 bg-navy-900 border border-navy-800 rounded-2xl p-4 space-y-3">
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-white text-base">
+              <h3 className="font-bold text-slate-900 text-base">
                 Navigation & Shortest Route Map
               </h3>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-500">
                 Click map to update ambulance GPS manually
               </span>
             </div>
@@ -484,45 +483,45 @@ const DriverDashboard = () => {
         </div>
 
         {/* Driver History */}
-        <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5">
-          <h3 className="font-bold text-white text-base flex items-center gap-2 mb-4">
-            <History className="w-4 h-4 text-sky-400" />
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h3 className="font-bold text-slate-900 text-base flex items-center gap-2 mb-4">
+            <History className="w-4 h-4 text-blue-600" />
             Completed Emergency History
           </h3>
           {history.length === 0 ? (
-            <p className="text-xs text-slate-400">No completed missions recorded yet.</p>
+            <p className="text-xs text-slate-500">No completed missions recorded yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-slate-400 border-b border-navy-800">
+                <thead className="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
-                    <th className="py-2 pr-4">Completed At</th>
-                    <th className="py-2 pr-4">Patient</th>
-                    <th className="py-2 pr-4">Condition</th>
-                    <th className="py-2 pr-4">Pickup</th>
-                    <th className="py-2 pr-4">Hospital</th>
-                    <th className="py-2 pr-4">Status</th>
+                    <th className="py-2.5 px-3">Completed At</th>
+                    <th className="py-2.5 px-3">Patient</th>
+                    <th className="py-2.5 px-3">Condition</th>
+                    <th className="py-2.5 px-3">Pickup</th>
+                    <th className="py-2.5 px-3">Hospital</th>
+                    <th className="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-800/70">
+                <tbody className="divide-y divide-slate-100">
                   {history.map((item) => (
                     <tr key={item._id}>
-                      <td className="py-2.5 pr-4 text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600">
                         {new Date(item.completedAt || item.updatedAt).toLocaleString()}
                       </td>
-                      <td className="py-2.5 pr-4 font-semibold text-white">
+                      <td className="py-2.5 px-3 font-semibold text-slate-900">
                         {item.patientName}
                       </td>
-                      <td className="py-2.5 pr-4">
+                      <td className="py-2.5 px-3">
                         <StatusBadge label={item.patientCondition} />
                       </td>
-                      <td className="py-2.5 pr-4 text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600">
                         {item.pickupLocation?.address}
                       </td>
-                      <td className="py-2.5 pr-4 text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600">
                         {item.destinationHospital?.hospitalName || '—'}
                       </td>
-                      <td className="py-2.5 pr-4">
+                      <td className="py-2.5 px-3">
                         <StatusBadge label={item.requestStatus} />
                       </td>
                     </tr>

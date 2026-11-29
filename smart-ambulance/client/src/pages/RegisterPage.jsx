@@ -56,25 +56,25 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 flex flex-col justify-center items-center p-4 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-red-50/40 flex flex-col justify-center items-center p-4 py-10">
       <div className="w-full max-w-lg">
         <Link to="/" className="flex items-center justify-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center shadow-xl">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center shadow-lg shadow-red-600/25">
             <Ambulance className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-white">Smart Ambulance</h1>
-            <p className="text-xs text-sky-300">Account Registration</p>
+            <h1 className="text-xl font-extrabold text-slate-900">Smart Ambulance</h1>
+            <p className="text-xs font-semibold text-blue-600">Account Registration</p>
           </div>
         </Link>
 
-        <div className="bg-navy-900 border border-navy-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
-          <h2 className="text-xl font-bold text-white mb-1">Create your account</h2>
-          <p className="text-sm text-slate-400 mb-5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl shadow-blue-900/5">
+          <h2 className="text-xl font-bold text-slate-900 mb-1">Create your account</h2>
+          <p className="text-sm text-slate-500 mb-5">
             Register as a Patient / Public User or Ambulance Driver
           </p>
 
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-navy-950 border border-navy-800 mb-5">
+          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-5">
             {['patient', 'driver'].map((r) => (
               <button
                 key={r}
@@ -82,8 +82,8 @@ const RegisterPage = () => {
                 onClick={() => setRole(r)}
                 className={`py-2 rounded-lg text-sm font-semibold capitalize transition ${
                   role === r
-                    ? 'bg-sky-500 text-navy-950 shadow'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {r === 'patient' ? 'Patient / Public' : 'Ambulance Driver'}
@@ -92,8 +92,8 @@ const RegisterPage = () => {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-600" />
               <span>{error}</span>
             </div>
           )}
@@ -101,7 +101,7 @@ const RegisterPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Full Name *
                 </label>
                 <input
@@ -110,11 +110,11 @@ const RegisterPage = () => {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="John Doe"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Phone Number *
                 </label>
                 <input
@@ -123,14 +123,14 @@ const RegisterPage = () => {
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="+91-98XXXXXXXX"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Email Address *
                 </label>
                 <input
@@ -140,11 +140,11 @@ const RegisterPage = () => {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Password (min 6 chars) *
                 </label>
                 <input
@@ -155,13 +155,13 @@ const RegisterPage = () => {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Address / Base Zone
               </label>
               <input
@@ -169,18 +169,18 @@ const RegisterPage = () => {
                 value={form.address}
                 onChange={handleChange}
                 placeholder="City, Area or Street Address"
-                className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+                className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
               />
             </div>
 
             {role === 'driver' && (
-              <div className="p-4 rounded-xl bg-navy-950/70 border border-sky-500/30 space-y-3">
-                <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
+                <p className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
                   Driver & Vehicle Details
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       License Number *
                     </label>
                     <input
@@ -189,11 +189,11 @@ const RegisterPage = () => {
                       value={form.licenseNumber}
                       onChange={handleChange}
                       placeholder="DL-01-2024-12345"
-                      className="w-full bg-navy-900 border border-navy-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       Ambulance Number
                     </label>
                     <input
@@ -201,19 +201,19 @@ const RegisterPage = () => {
                       value={form.ambulanceNumber}
                       onChange={handleChange}
                       placeholder="DL-01-AMB-999"
-                      className="w-full bg-navy-900 border border-navy-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Vehicle Type
                   </label>
                   <select
                     name="vehicleType"
                     value={form.vehicleType}
                     onChange={handleChange}
-                    className="w-full bg-navy-900 border border-navy-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                   >
                     <option>Basic Life Support (BLS)</option>
                     <option>Advanced Life Support (ALS)</option>
@@ -227,16 +227,16 @@ const RegisterPage = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
+              className="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-md shadow-red-600/20"
             >
               <UserPlus className="w-4 h-4" />
               {submitting ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-400">
+          <p className="mt-5 text-center text-sm text-slate-500">
             Already registered?{' '}
-            <Link to="/login" className="text-sky-400 hover:text-sky-300 font-semibold">
+            <Link to="/login" className="text-blue-600 hover:text-blue-700 font-semibold">
               Sign in
             </Link>
           </p>

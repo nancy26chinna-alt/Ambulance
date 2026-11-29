@@ -32,19 +32,19 @@ const ResetPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-navy-900 border border-navy-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
-        <h2 className="text-xl font-bold text-white mb-1">Reset Password</h2>
-        <p className="text-sm text-slate-400 mb-6">Enter your new account password.</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-red-50/40 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <h2 className="text-xl font-bold text-slate-900 mb-1">Reset Password</h2>
+        <p className="text-sm text-slate-500 mb-6">Enter your new account password.</p>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {success && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-sm flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{success}</span>
           </div>
@@ -60,7 +60,7 @@ const ResetPasswordPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="New password"
-              className="w-full bg-navy-950 border border-navy-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+              className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
             />
           </div>
           <div className="relative">
@@ -72,20 +72,20 @@ const ResetPasswordPage = () => {
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               placeholder="Confirm new password"
-              className="w-full bg-navy-950 border border-navy-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400"
+              className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition"
+            className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition"
           >
             {loading ? 'Updating...' : 'Update Password'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-xs text-slate-400">
-          <Link to="/login" className="text-sky-400 hover:underline">
+        <p className="mt-4 text-center text-xs text-slate-500">
+          <Link to="/login" className="text-blue-600 font-semibold hover:underline">
             Return to sign in
           </Link>
         </p>

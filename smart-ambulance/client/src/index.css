@@ -6,37 +6,38 @@
 
 @layer base {
   body {
-    @apply bg-navy-950 text-slate-100 font-sans;
+    @apply bg-slate-50 text-slate-900 font-sans;
   }
 }
 
-/* Custom Leaflet dark theme polish */
+/* Custom Leaflet light blue/white theme */
 .leaflet-container {
-  background: #0b1426;
+  background: #f1f5f9;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
 .leaflet-popup-content-wrapper {
-  background: #111f3a;
-  color: #f8fafc;
-  border: 1px solid #244073;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #bfdbfe;
   border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
 }
 
 .leaflet-popup-tip {
-  background: #111f3a;
+  background: #ffffff;
 }
 
 /* Pulse ring for SOS button */
 @keyframes sosPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 22px rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 22px rgba(220, 38, 38, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
   }
 }
 

@@ -40,7 +40,6 @@ const AdminDashboard = () => {
   const [selectedAmbulanceId, setSelectedAmbulanceId] = useState('');
   const [timelineModalEmergency, setTimelineModalEmergency] = useState(null);
 
-  // Add Ambulance modal/form
   const [showAddAmbulance, setShowAddAmbulance] = useState(false);
   const [newAmb, setNewAmb] = useState({
     ambulanceNumber: '',
@@ -54,7 +53,6 @@ const AdminDashboard = () => {
     address: 'Central Station',
   });
 
-  // Add Hospital form
   const [newHosp, setNewHosp] = useState({
     hospitalName: '',
     address: '',
@@ -64,7 +62,6 @@ const AdminDashboard = () => {
     emergencyBedsAvailable: 20,
   });
 
-  // Admin profile form
   const [adminProfile, setAdminProfile] = useState({
     name: user?.name || '',
     phone: user?.phone || '',
@@ -266,17 +263,17 @@ const AdminDashboard = () => {
     >
       <div className="space-y-6">
         {error && (
-          <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm flex justify-between">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex justify-between">
             <span>{error}</span>
-            <button type="button" onClick={() => setError('')} className="underline text-xs">
+            <button type="button" onClick={() => setError('')} className="underline text-xs font-semibold">
               Dismiss
             </button>
           </div>
         )}
         {notice && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-sm flex justify-between">
+          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex justify-between">
             <span>{notice}</span>
-            <button type="button" onClick={() => setNotice('')} className="underline text-xs">
+            <button type="button" onClick={() => setNotice('')} className="underline text-xs font-semibold">
               Dismiss
             </button>
           </div>
@@ -286,11 +283,11 @@ const AdminDashboard = () => {
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">Dispatch Overview</h2>
+              <h2 className="text-xl font-bold text-slate-900">Dispatch Overview</h2>
               <button
                 type="button"
                 onClick={loadDashboardData}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-navy-700 text-xs font-semibold text-sky-300"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-700"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Refresh
               </button>
@@ -301,42 +298,44 @@ const AdminDashboard = () => {
                 {
                   label: 'Total Requests',
                   value: stats?.totalRequests ?? 0,
-                  accent: 'border-navy-700 text-white',
+                  accent: 'border-slate-200 text-slate-900',
                 },
                 {
                   label: 'Active Emergencies',
                   value: stats?.activeEmergencies ?? 0,
-                  accent: 'border-red-500/40 text-red-300',
+                  accent: 'border-red-200 bg-red-50/40 text-red-700',
                 },
                 {
                   label: 'Available Ambulances',
                   value: stats?.availableAmbulances ?? 0,
-                  accent: 'border-emerald-500/40 text-emerald-300',
+                  accent: 'border-emerald-200 bg-emerald-50/40 text-emerald-700',
                 },
                 {
                   label: 'Busy Ambulances',
                   value: stats?.busyAmbulances ?? 0,
-                  accent: 'border-sky-500/40 text-sky-300',
+                  accent: 'border-blue-200 bg-blue-50/40 text-blue-700',
                 },
                 {
                   label: 'Completed Rescues',
                   value: stats?.completedOperations ?? 0,
-                  accent: 'border-emerald-500/30 text-emerald-200',
+                  accent: 'border-blue-200 text-blue-800',
                 },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className={`bg-navy-900 border rounded-2xl p-4 shadow-lg ${card.accent}`}
+                  className={`bg-white border rounded-2xl p-4 shadow-sm ${card.accent}`}
                 >
-                  <p className="text-xs text-slate-400 font-medium">{card.label}</p>
+                  <p className="text-xs text-slate-500 font-semibold">{card.label}</p>
                   <p className="text-3xl font-extrabold mt-2">{card.value}</p>
                 </div>
               ))}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-navy-900 border border-navy-800 rounded-2xl p-4 space-y-3">
-                <h3 className="font-bold text-white text-sm">Live Fleet & Incident Snapshot</h3>
+              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                <h3 className="font-bold text-slate-900 text-sm">
+                  Live Fleet & Incident Snapshot
+                </h3>
                 <EmergencyMap
                   emergencies={activeMapEmergencies}
                   ambulances={ambulances}
@@ -345,22 +344,22 @@ const AdminDashboard = () => {
                 />
               </div>
 
-              <div className="lg:col-span-5 bg-navy-900 border border-navy-800 rounded-2xl p-4 space-y-3">
-                <h3 className="font-bold text-white text-sm">Recent Incoming Requests</h3>
+              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                <h3 className="font-bold text-slate-900 text-sm">Recent Incoming Requests</h3>
                 <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                   {emergencies.slice(0, 6).map((em) => (
                     <div
                       key={em._id}
-                      className="p-3 rounded-xl bg-navy-950 border border-navy-800 flex items-center justify-between gap-3"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-sm text-white truncate">
+                          <span className="font-semibold text-sm text-slate-900 truncate">
                             {em.patientName}
                           </span>
                           <StatusBadge label={em.priority} />
                         </div>
-                        <p className="text-xs text-slate-400 truncate mt-0.5">
+                        <p className="text-xs text-slate-500 truncate mt-0.5">
                           {em.pickupLocation?.address}
                         </p>
                       </div>
@@ -373,7 +372,7 @@ const AdminDashboard = () => {
                               setAssignModalEmergency(em);
                               setSelectedAmbulanceId(em.assignedAmbulance?._id || '');
                             }}
-                            className="block ml-auto text-[11px] text-sky-400 hover:underline"
+                            className="block ml-auto text-[11px] font-semibold text-blue-600 hover:underline"
                           >
                             Assign / Reassign
                           </button>
@@ -389,11 +388,11 @@ const AdminDashboard = () => {
 
         {/* B. LIVE EMERGENCY MAP */}
         {activeTab === 'map' && (
-          <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-bold text-white">Live Emergency Map</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-xl font-bold text-slate-900">Live Emergency Map</h2>
+                <p className="text-xs text-slate-500">
                   Showing {activeMapEmergencies.length} active emergencies, {ambulances.length}{' '}
                   ambulances, and {hospitals.length} hospitals
                 </p>
@@ -401,7 +400,7 @@ const AdminDashboard = () => {
               <button
                 type="button"
                 onClick={loadDashboardData}
-                className="px-3 py-1.5 rounded-lg bg-navy-800 text-sky-300 text-xs font-semibold inline-flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Sync Live Positions
               </button>
@@ -417,13 +416,15 @@ const AdminDashboard = () => {
 
         {/* C. EMERGENCY REQUEST MANAGEMENT */}
         {activeTab === 'emergencies' && (
-          <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-bold text-white">Emergency Request Management</h2>
+              <h2 className="text-xl font-bold text-slate-900">
+                Emergency Request Management
+              </h2>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
               >
                 {[
                   'All',
@@ -443,48 +444,48 @@ const AdminDashboard = () => {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-slate-400 border-b border-navy-800">
+                <thead className="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
-                    <th className="py-2.5 pr-4">Patient</th>
-                    <th className="py-2.5 pr-4">Priority / Condition</th>
-                    <th className="py-2.5 pr-4">Pickup Location</th>
-                    <th className="py-2.5 pr-4">Assigned Ambulance</th>
-                    <th className="py-2.5 pr-4">Status</th>
-                    <th className="py-2.5 pr-4">Actions</th>
+                    <th className="py-2.5 px-3">Patient</th>
+                    <th className="py-2.5 px-3">Priority / Condition</th>
+                    <th className="py-2.5 px-3">Pickup Location</th>
+                    <th className="py-2.5 px-3">Assigned Ambulance</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-800/70">
+                <tbody className="divide-y divide-slate-100">
                   {filteredEmergencies.map((em) => (
-                    <tr key={em._id} className="hover:bg-navy-800/30">
-                      <td className="py-3 pr-4">
-                        <div className="font-semibold text-white">{em.patientName}</div>
-                        <div className="text-slate-400">{em.contactNumber}</div>
+                    <tr key={em._id} className="hover:bg-blue-50/40">
+                      <td className="py-3 px-3">
+                        <div className="font-semibold text-slate-900">{em.patientName}</div>
+                        <div className="text-slate-500">{em.contactNumber}</div>
                       </td>
-                      <td className="py-3 pr-4 space-y-1">
+                      <td className="py-3 px-3 space-y-1">
                         <StatusBadge label={em.priority} />
-                        <div className="text-slate-300">{em.patientCondition}</div>
+                        <div className="text-slate-600">{em.patientCondition}</div>
                       </td>
-                      <td className="py-3 pr-4 text-slate-300 max-w-xs">
+                      <td className="py-3 px-3 text-slate-600 max-w-xs">
                         {em.pickupLocation?.address}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 px-3">
                         {em.assignedAmbulance ? (
                           <div>
-                            <div className="font-semibold text-sky-300">
+                            <div className="font-semibold text-blue-600">
                               {em.assignedAmbulance.ambulanceNumber}
                             </div>
-                            <div className="text-slate-400">
+                            <div className="text-slate-500">
                               {em.assignedDriver?.userId?.name || 'Driver'}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-amber-300">Unassigned</span>
+                          <span className="text-amber-700 font-medium">Unassigned</span>
                         )}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 px-3">
                         <StatusBadge label={em.requestStatus} />
                       </td>
-                      <td className="py-3 pr-4 space-x-2 whitespace-nowrap">
+                      <td className="py-3 px-3 space-x-2 whitespace-nowrap">
                         {!['Completed', 'Cancelled'].includes(em.requestStatus) && (
                           <button
                             type="button"
@@ -492,7 +493,7 @@ const AdminDashboard = () => {
                               setAssignModalEmergency(em);
                               setSelectedAmbulanceId(em.assignedAmbulance?._id || '');
                             }}
-                            className="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-semibold"
+                            className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-semibold"
                           >
                             {em.assignedAmbulance ? 'Reassign' : 'Assign'}
                           </button>
@@ -500,7 +501,7 @@ const AdminDashboard = () => {
                         <button
                           type="button"
                           onClick={() => setTimelineModalEmergency(em)}
-                          className="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold"
                         >
                           Timeline
                         </button>
@@ -517,11 +518,11 @@ const AdminDashboard = () => {
         {activeTab === 'ambulances' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">Ambulance Fleet Management</h2>
+              <h2 className="text-xl font-bold text-slate-900">Ambulance Fleet Management</h2>
               <button
                 type="button"
                 onClick={() => setShowAddAmbulance((v) => !v)}
-                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
               >
                 <Plus className="w-4 h-4" /> Register Ambulance
               </button>
@@ -530,7 +531,7 @@ const AdminDashboard = () => {
             {showAddAmbulance && (
               <form
                 onSubmit={handleCreateAmbulance}
-                className="bg-navy-900 border border-sky-500/40 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4"
+                className="bg-white border border-blue-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-sm"
               >
                 <input
                   required
@@ -539,14 +540,14 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, ambulanceNumber: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <select
                   value={newAmb.vehicleType}
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, vehicleType: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 >
                   <option>Basic Life Support (BLS)</option>
                   <option>Advanced Life Support (ALS)</option>
@@ -558,7 +559,7 @@ const AdminDashboard = () => {
                   placeholder="Station Address"
                   value={newAmb.address}
                   onChange={(e) => setNewAmb((p) => ({ ...p, address: e.target.value }))}
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
@@ -567,7 +568,7 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, driverName: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
@@ -577,7 +578,7 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, driverEmail: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
@@ -586,7 +587,7 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, driverPhone: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
@@ -595,7 +596,7 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, licenseNumber: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   type="number"
@@ -605,7 +606,7 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, lat: Number(e.target.value) }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   type="number"
@@ -615,19 +616,19 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewAmb((p) => ({ ...p, lng: Number(e.target.value) }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <div className="sm:col-span-3 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowAddAmbulance(false)}
-                    className="px-4 py-2 rounded-xl bg-navy-800 text-xs text-slate-300"
+                    className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
                   >
                     Save Ambulance & Driver
                   </button>
@@ -635,46 +636,48 @@ const AdminDashboard = () => {
               </form>
             )}
 
-            <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 overflow-x-auto">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 overflow-x-auto shadow-sm">
               <table className="w-full text-left text-xs">
-                <thead className="text-slate-400 border-b border-navy-800">
+                <thead className="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
-                    <th className="py-2.5 pr-4">Ambulance</th>
-                    <th className="py-2.5 pr-4">Vehicle Type</th>
-                    <th className="py-2.5 pr-4">Driver</th>
-                    <th className="py-2.5 pr-4">Current Location</th>
-                    <th className="py-2.5 pr-4">Status</th>
-                    <th className="py-2.5 pr-4">Update Status</th>
+                    <th className="py-2.5 px-3">Ambulance</th>
+                    <th className="py-2.5 px-3">Vehicle Type</th>
+                    <th className="py-2.5 px-3">Driver</th>
+                    <th className="py-2.5 px-3">Current Location</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3">Update Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-800/70">
+                <tbody className="divide-y divide-slate-100">
                   {ambulances.map((amb) => (
                     <tr key={amb._id}>
-                      <td className="py-3 pr-4 font-bold text-white">
+                      <td className="py-3 px-3 font-bold text-slate-900">
                         {amb.ambulanceNumber}
                       </td>
-                      <td className="py-3 pr-4 text-sky-300">{amb.vehicleType}</td>
-                      <td className="py-3 pr-4 text-slate-200">
+                      <td className="py-3 px-3 font-medium text-blue-600">
+                        {amb.vehicleType}
+                      </td>
+                      <td className="py-3 px-3 text-slate-700">
                         {amb.driverId?.userId?.name || 'Unassigned'}
-                        <div className="text-slate-400">
+                        <div className="text-slate-500">
                           {amb.driverId?.userId?.phone || ''}
                         </div>
                       </td>
-                      <td className="py-3 pr-4 text-slate-300">
+                      <td className="py-3 px-3 text-slate-600">
                         {amb.currentLocation?.address || '—'} (
                         {amb.currentLocation?.lat?.toFixed(3)},{' '}
                         {amb.currentLocation?.lng?.toFixed(3)})
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 px-3">
                         <StatusBadge label={amb.availabilityStatus} />
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 px-3">
                         <select
                           value={amb.availabilityStatus}
                           onChange={(e) =>
                             handleAmbulanceStatusChange(amb._id, e.target.value)
                           }
-                          className="bg-navy-950 border border-navy-700 rounded-lg px-2 py-1 text-xs text-white"
+                          className="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs text-slate-900"
                         >
                           <option>Available</option>
                           <option>Assigned</option>
@@ -693,7 +696,7 @@ const AdminDashboard = () => {
         {/* E. REPORTS & ANALYTICS */}
         {activeTab === 'reports' && reports && (
           <div className="space-y-6">
-            <h2 className="text-xl font-bold text-white">Reports & Analytics</h2>
+            <h2 className="text-xl font-bold text-slate-900">Reports & Analytics</h2>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
@@ -701,45 +704,45 @@ const AdminDashboard = () => {
                   icon: Activity,
                   label: 'Total Requests',
                   value: reports.totalRequests,
-                  color: 'text-sky-300',
+                  color: 'text-blue-600',
                 },
                 {
                   icon: Clock,
                   label: 'Avg Response Time',
                   value: `${reports.avgResponseTimeMin} min`,
-                  color: 'text-amber-300',
+                  color: 'text-red-600',
                 },
                 {
                   icon: CheckCircle2,
                   label: 'Completed Transfers',
                   value: reports.completedTransfers,
-                  color: 'text-emerald-300',
+                  color: 'text-emerald-600',
                 },
                 {
                   icon: Truck,
                   label: 'Fleet Utilization',
                   value: `${reports.ambulanceUtilizationPct}%`,
-                  color: 'text-red-300',
+                  color: 'text-blue-700',
                 },
               ].map((m) => {
                 const Icon = m.icon;
                 return (
                   <div
                     key={m.label}
-                    className="bg-navy-900 border border-navy-800 rounded-2xl p-4"
+                    className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm"
                   >
-                    <div className={`flex items-center gap-2 text-xs ${m.color}`}>
+                    <div className={`flex items-center gap-2 text-xs font-semibold ${m.color}`}>
                       <Icon className="w-4 h-4" /> {m.label}
                     </div>
-                    <p className="text-2xl font-extrabold text-white mt-2">{m.value}</p>
+                    <p className="text-2xl font-extrabold text-slate-900 mt-2">{m.value}</p>
                   </div>
                 );
               })}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3">
-                <h3 className="font-bold text-white text-sm">
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm">
+                <h3 className="font-bold text-slate-900 text-sm">
                   Requests by Medical Condition
                 </h3>
                 {Object.entries(reports.byCondition || {}).map(([cond, count]) => {
@@ -748,15 +751,15 @@ const AdminDashboard = () => {
                     : 0;
                   return (
                     <div key={cond} className="space-y-1">
-                      <div className="flex justify-between text-xs text-slate-300">
+                      <div className="flex justify-between text-xs text-slate-600 font-medium">
                         <span>{cond}</span>
                         <span>
                           {count} ({pct}%)
                         </span>
                       </div>
-                      <div className="h-2.5 rounded-full bg-navy-950 overflow-hidden">
+                      <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-red-500 to-sky-400"
+                          className="h-full bg-gradient-to-r from-red-600 to-blue-600"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -765,23 +768,23 @@ const AdminDashboard = () => {
                 })}
               </div>
 
-              <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3">
-                <h3 className="font-bold text-white text-sm">Requests by Status</h3>
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm">
+                <h3 className="font-bold text-slate-900 text-sm">Requests by Status</h3>
                 {Object.entries(reports.byStatus || {}).map(([st, count]) => {
                   const pct = reports.totalRequests
                     ? Math.round((count / reports.totalRequests) * 100)
                     : 0;
                   return (
                     <div key={st} className="space-y-1">
-                      <div className="flex justify-between text-xs text-slate-300">
+                      <div className="flex justify-between text-xs text-slate-600 font-medium">
                         <span>{st}</span>
                         <span>
                           {count} ({pct}%)
                         </span>
                       </div>
-                      <div className="h-2.5 rounded-full bg-navy-950 overflow-hidden">
+                      <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full bg-emerald-500"
+                          className="h-full bg-blue-600"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -796,7 +799,7 @@ const AdminDashboard = () => {
         {/* F. SETTINGS */}
         {activeTab === 'settings' && (
           <div className="space-y-6">
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-xl font-bold text-slate-900">
               System Settings, Hospitals & User Management
             </h2>
 
@@ -804,16 +807,16 @@ const AdminDashboard = () => {
               {/* Admin Profile */}
               <form
                 onSubmit={handleSaveAdminProfile}
-                className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3"
+                className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm"
               >
-                <h3 className="font-bold text-white text-sm">Admin Profile</h3>
+                <h3 className="font-bold text-slate-900 text-sm">Admin Profile</h3>
                 <input
                   value={adminProfile.name}
                   onChange={(e) =>
                     setAdminProfile((p) => ({ ...p, name: e.target.value }))
                   }
                   placeholder="Full Name"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   value={adminProfile.phone}
@@ -821,7 +824,7 @@ const AdminDashboard = () => {
                     setAdminProfile((p) => ({ ...p, phone: e.target.value }))
                   }
                   placeholder="Phone"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   value={adminProfile.address}
@@ -829,11 +832,11 @@ const AdminDashboard = () => {
                     setAdminProfile((p) => ({ ...p, address: e.target.value }))
                   }
                   placeholder="Command Center Address"
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-xs"
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs"
                 >
                   Save Profile
                 </button>
@@ -843,12 +846,12 @@ const AdminDashboard = () => {
               {settings && (
                 <form
                   onSubmit={handleSaveSettings}
-                  className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3"
+                  className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm"
                 >
-                  <h3 className="font-bold text-white text-sm">
+                  <h3 className="font-bold text-slate-900 text-sm">
                     Dispatch Algorithm Configuration
                   </h3>
-                  <label className="flex items-center justify-between text-xs text-slate-300">
+                  <label className="flex items-center justify-between text-xs text-slate-700 font-medium">
                     <span>Auto-Dispatch Nearest Ambulance on SOS</span>
                     <input
                       type="checkbox"
@@ -861,7 +864,7 @@ const AdminDashboard = () => {
                       }
                     />
                   </label>
-                  <label className="flex items-center justify-between text-xs text-slate-300">
+                  <label className="flex items-center justify-between text-xs text-slate-700 font-medium">
                     <span>Email Notifications (Nodemailer)</span>
                     <input
                       type="checkbox"
@@ -876,7 +879,7 @@ const AdminDashboard = () => {
                   </label>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <span className="text-[11px] text-slate-400">Max Radius (km)</span>
+                      <span className="text-[11px] text-slate-500">Max Radius (km)</span>
                       <input
                         type="number"
                         value={settings.maxSearchRadiusKm}
@@ -886,11 +889,11 @@ const AdminDashboard = () => {
                             maxSearchRadiusKm: Number(e.target.value),
                           }))
                         }
-                        className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white mt-1"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 mt-1"
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-slate-500">
                         Urban Avg Speed (km/h)
                       </span>
                       <input
@@ -902,13 +905,13 @@ const AdminDashboard = () => {
                             averageUrbanSpeedKmph: Number(e.target.value),
                           }))
                         }
-                        className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white mt-1"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 mt-1"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
+                    className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs"
                   >
                     Save System Configuration
                   </button>
@@ -917,9 +920,9 @@ const AdminDashboard = () => {
             </div>
 
             {/* Hospitals Management */}
-            <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
-              <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-red-400" /> Manage Partner Hospitals (
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
+              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-red-600" /> Manage Partner Hospitals (
                 {hospitals.length})
               </h3>
               <form
@@ -933,14 +936,14 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewHosp((p) => ({ ...p, hospitalName: e.target.value }))
                   }
-                  className="sm:col-span-2 bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="sm:col-span-2 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
                   placeholder="Address"
                   value={newHosp.address}
                   onChange={(e) => setNewHosp((p) => ({ ...p, address: e.target.value }))}
-                  className="sm:col-span-2 bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="sm:col-span-2 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <input
                   required
@@ -949,11 +952,11 @@ const AdminDashboard = () => {
                   onChange={(e) =>
                     setNewHosp((p) => ({ ...p, contactNumber: e.target.value }))
                   }
-                  className="bg-navy-950 border border-navy-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"
                 />
                 <button
                   type="submit"
-                  className="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold"
+                  className="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold"
                 >
                   Add Hospital
                 </button>
@@ -962,15 +965,15 @@ const AdminDashboard = () => {
                 {hospitals.map((h) => (
                   <div
                     key={h._id}
-                    className="p-3 rounded-xl bg-navy-950 border border-navy-800 flex items-center justify-between"
+                    className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between"
                   >
                     <div>
-                      <div className="font-semibold text-xs text-white">
+                      <div className="font-semibold text-xs text-slate-900">
                         {h.hospitalName}
                       </div>
-                      <div className="text-[11px] text-slate-400">{h.address}</div>
+                      <div className="text-[11px] text-slate-500">{h.address}</div>
                     </div>
-                    <span className="text-xs font-semibold text-emerald-300">
+                    <span className="text-xs font-semibold text-blue-700">
                       {h.emergencyBedsAvailable} beds
                     </span>
                   </div>
@@ -979,36 +982,38 @@ const AdminDashboard = () => {
             </div>
 
             {/* Users & Drivers Management */}
-            <div className="bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3">
-              <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <Users className="w-4 h-4 text-sky-400" /> Manage Users & Drivers (
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm">
+              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <Users className="w-4 h-4 text-blue-600" /> Manage Users & Drivers (
                 {usersList.length} users / {driversList.length} drivers)
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="text-slate-400 border-b border-navy-800">
+                  <thead className="text-slate-500 border-b border-slate-200 bg-slate-50">
                     <tr>
-                      <th className="py-2 pr-4">Name</th>
-                      <th className="py-2 pr-4">Email</th>
-                      <th className="py-2 pr-4">Role</th>
-                      <th className="py-2 pr-4">Status</th>
-                      <th className="py-2 pr-4">Action</th>
+                      <th className="py-2 px-3">Name</th>
+                      <th className="py-2 px-3">Email</th>
+                      <th className="py-2 px-3">Role</th>
+                      <th className="py-2 px-3">Status</th>
+                      <th className="py-2 px-3">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-navy-800/70">
+                  <tbody className="divide-y divide-slate-100">
                     {usersList.map((u) => (
                       <tr key={u._id}>
-                        <td className="py-2 pr-4 font-semibold text-white">{u.name}</td>
-                        <td className="py-2 pr-4 text-slate-300">{u.email}</td>
-                        <td className="py-2 pr-4 uppercase text-sky-300">{u.role}</td>
-                        <td className="py-2 pr-4">
+                        <td className="py-2 px-3 font-semibold text-slate-900">{u.name}</td>
+                        <td className="py-2 px-3 text-slate-600">{u.email}</td>
+                        <td className="py-2 px-3 uppercase font-semibold text-blue-600">
+                          {u.role}
+                        </td>
+                        <td className="py-2 px-3">
                           <StatusBadge label={u.isActive ? 'Available' : 'Offline'} />
                         </td>
-                        <td className="py-2 pr-4">
+                        <td className="py-2 px-3">
                           <button
                             type="button"
                             onClick={() => handleToggleUserActive(u)}
-                            className="text-sky-400 hover:underline"
+                            className="text-blue-600 font-semibold hover:underline"
                           >
                             {u.isActive ? 'Deactivate' : 'Activate'}
                           </button>
@@ -1025,9 +1030,9 @@ const AdminDashboard = () => {
 
       {/* Assign / Reassign Modal */}
       {assignModalEmergency && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-navy-900 border border-navy-700 rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 className="font-bold text-white text-lg">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <h3 className="font-bold text-slate-900 text-lg">
               Assign Ambulance to {assignModalEmergency.patientName}
             </h3>
             <form onSubmit={handleAssignAmbulance} className="space-y-4">
@@ -1035,7 +1040,7 @@ const AdminDashboard = () => {
                 required
                 value={selectedAmbulanceId}
                 onChange={(e) => setSelectedAmbulanceId(e.target.value)}
-                className="w-full bg-navy-950 border border-navy-700 rounded-xl px-3 py-2.5 text-sm text-white"
+                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900"
               >
                 <option value="">Select Ambulance...</option>
                 {ambulances
@@ -1051,13 +1056,13 @@ const AdminDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setAssignModalEmergency(null)}
-                  className="px-4 py-2 rounded-xl bg-navy-800 text-xs text-slate-300"
+                  className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 text-xs font-bold"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
                 >
                   Confirm Dispatch
                 </button>
@@ -1069,16 +1074,16 @@ const AdminDashboard = () => {
 
       {/* Timeline Modal */}
       {timelineModalEmergency && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-navy-900 border border-navy-700 rounded-2xl max-w-lg w-full p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-white text-base">
+              <h3 className="font-bold text-slate-900 text-base">
                 Rescue Timeline: {timelineModalEmergency.patientName}
               </h3>
               <button
                 type="button"
                 onClick={() => setTimelineModalEmergency(null)}
-                className="text-xs text-slate-400 hover:text-white"
+                className="text-xs text-slate-500 hover:text-slate-900 font-semibold"
               >
                 Close
               </button>
@@ -1087,15 +1092,15 @@ const AdminDashboard = () => {
               {(timelineModalEmergency.statusTimeline || []).map((entry, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-navy-950 border border-navy-800 space-y-1"
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <StatusBadge label={entry.status} />
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-500">
                       {new Date(entry.timestamp).toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-200">{entry.note}</p>
+                  <p className="text-xs text-slate-700">{entry.note}</p>
                 </div>
               ))}
             </div>

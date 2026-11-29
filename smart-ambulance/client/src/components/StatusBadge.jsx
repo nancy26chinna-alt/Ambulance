@@ -1,30 +1,30 @@
 import React from 'react';
 
 const STATUS_STYLES = {
-  Available: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  Completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  Pending: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  Assigned: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  'On the Way': 'bg-sky-500/20 text-sky-200 border-sky-400/40',
-  'Arrived at Pickup': 'bg-indigo-500/20 text-indigo-200 border-indigo-400/40',
-  'Patient Picked Up': 'bg-purple-500/20 text-purple-200 border-purple-400/40',
-  'Reached Hospital': 'bg-teal-500/20 text-teal-200 border-teal-400/40',
-  Cancelled: 'bg-slate-600/20 text-slate-300 border-slate-500/30',
-  'No Ambulance Available': 'bg-red-500/20 text-red-300 border-red-500/40',
-  Critical: 'bg-red-600/25 text-red-200 border-red-500/50',
-  High: 'bg-orange-500/20 text-orange-200 border-orange-500/40',
-  Serious: 'bg-orange-500/20 text-orange-200 border-orange-500/40',
-  Medium: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
-  Moderate: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
-  Low: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  'General Emergency': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  Maintenance: 'bg-slate-500/20 text-slate-300 border-slate-500/30',
-  Offline: 'bg-slate-600/20 text-slate-400 border-slate-600/30',
+  Available: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  Assigned: 'bg-blue-50 text-blue-700 border-blue-200',
+  'On the Way': 'bg-blue-100 text-blue-800 border-blue-300',
+  'Arrived at Pickup': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  'Patient Picked Up': 'bg-blue-600 text-white border-blue-600',
+  'Reached Hospital': 'bg-teal-50 text-teal-700 border-teal-200',
+  Cancelled: 'bg-slate-100 text-slate-600 border-slate-300',
+  'No Ambulance Available': 'bg-red-50 text-red-700 border-red-200',
+  Critical: 'bg-red-600 text-white border-red-600',
+  High: 'bg-red-50 text-red-700 border-red-200',
+  Serious: 'bg-red-50 text-red-700 border-red-200',
+  Medium: 'bg-amber-50 text-amber-700 border-amber-200',
+  Moderate: 'bg-amber-50 text-amber-700 border-amber-200',
+  Low: 'bg-blue-50 text-blue-700 border-blue-200',
+  'General Emergency': 'bg-blue-50 text-blue-700 border-blue-200',
+  Maintenance: 'bg-slate-100 text-slate-700 border-slate-300',
+  Offline: 'bg-slate-100 text-slate-600 border-slate-300',
 };
 
 const StatusBadge = ({ label, className = '' }) => {
   const style =
-    STATUS_STYLES[label] || 'bg-slate-700/40 text-slate-200 border-slate-600/40';
+    STATUS_STYLES[label] || 'bg-slate-100 text-slate-700 border-slate-300';
   return (
     <span
       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${style} ${className}`}
